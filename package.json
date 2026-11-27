@@ -1,0 +1,12 @@
+{
+  "name": "flagproof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "check": "node --env-file-if-exists=.env cli.mjs",
+    "test": "node --test"
+  }
+}

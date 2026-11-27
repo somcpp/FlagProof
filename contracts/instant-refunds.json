@@ -1,0 +1,41 @@
+{
+  "title": "Instant refunds beta",
+  "flag": "instant_refunds",
+  "cases": [
+    {
+      "id": "rehearsal-beta-pro-in",
+      "label": "Pro beta member",
+      "reason": "Eligible merchants should see instant refunds.",
+      "traits": { "plan": "pro", "beta": true, "region": "IN" },
+      "expected": { "enabled": true }
+    },
+    {
+      "id": "rehearsal-beta-free-in",
+      "label": "Free beta member",
+      "reason": "Beta enrollment alone does not grant access.",
+      "traits": { "plan": "free", "beta": true, "region": "IN" },
+      "expected": { "enabled": false }
+    },
+    {
+      "id": "rehearsal-pro-in",
+      "label": "Pro outside beta",
+      "reason": "Paid accounts still need a beta invitation.",
+      "traits": { "plan": "pro", "beta": false, "region": "IN" },
+      "expected": { "enabled": false }
+    },
+    {
+      "id": "rehearsal-beta-pro-us",
+      "label": "Pro beta outside India",
+      "reason": "The beta is initially available only in India.",
+      "traits": { "plan": "pro", "beta": true, "region": "US" },
+      "expected": { "enabled": false }
+    },
+    {
+      "id": "rehearsal-no-traits",
+      "label": "New identity",
+      "reason": "Missing eligibility traits should default to off.",
+      "traits": {},
+      "expected": { "enabled": false }
+    }
+  ]
+}

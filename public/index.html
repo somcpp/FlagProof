@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlagProof | Rollout Rehearsal</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <path d="M10 23V9h13l-4 4 4 4H10" fill="none" stroke="#f8fff8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      FlagProof
+    </a>
+    <span id="source" class="source">Connecting…</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Rollout rehearsal</h1>
+        <p>Check who gets a feature before you approve its rollout.</p>
+      </div>
+      <button id="download" class="secondary" type="button" disabled>Download evidence</button>
+    </section>
+    <div class="layout">
+      <aside class="panel setup">
+        <h2>Rehearsal setup</h2>
+        <label for="mode">Evaluation source</label>
+        <select id="mode">
+          <option value="broken">Offline demo · broad targeting</option>
+          <option value="fixed">Offline demo · corrected targeting</option>
+          <option value="live" disabled>Live Flagsmith environment</option>
+        </select>
+        <p id="mode-note" class="note">Offline demo uses five synthetic merchant profiles.</p>
+        <details id="contract-editor">
+          <summary>Audience contract</summary>
+          <label class="sr-only" for="contract">Audience contract JSON</label>
+          <textarea id="contract" spellcheck="false" readonly></textarea>
+        </details>
+        <button id="run" class="primary wide" type="button" disabled>Run rehearsal <span aria-hidden="true">↗</span></button>
+      </aside>
+      <section class="panel evidence" aria-labelledby="report-title">
+        <div class="report-head">
+          <div>
+            <h2 id="report-title">Instant refunds beta</h2>
+            <code id="flag">instant_refunds</code>
+          </div>
+          <span class="badge" id="decision" role="status">Awaiting run</span>
+        </div>
+        <div class="stats">
+          <div><strong id="passed">—</strong><span>Cases passed</span></div>
+          <div><strong id="exposed">—</strong><span>Unexpected exposures</span></div>
+          <div><strong id="delta">—</strong><span>Cases fixed since last run</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Audience case</th><th scope="col">Expected</th><th scope="col">Observed</th><th scope="col">Result</th></tr></thead>
+            <tbody id="cases"></tbody>
+          </table>
+        </div>
+        <form id="review" class="review" hidden>
+          <div><h3>Reviewer approval</h3><p>The checks run again before approval is recorded.</p></div>
+          <label for="reviewer" class="sr-only">Reviewer name</label>
+          <input id="reviewer" placeholder="Reviewer name" required maxlength="80" autocomplete="off">
+          <button id="approve" class="primary" type="submit">Approve evidence</button>
+        </form>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
